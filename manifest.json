@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Restore Tabs Prompt",
+  "name": "Tab Restorer",
   "version": "1.1",
   "description": "Asks to restore previous tabs when Chrome starts, and lets you save, search, sort, and restore tab groups.",
   "permissions": ["sessions", "notifications", "tabs", "storage", "unlimitedStorage"],

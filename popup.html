@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tab Restorer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="icon.png" alt="" class="brand-icon" width="22" height="22" />
+          <div class="brand-text">
+            <h1 class="brand-title">Tab Restorer</h1>
+            <span id="group-count-label" class="group-count">0 saved groups</span>
+          </div>
+        </div>
+        <button id="toggle-save-btn" type="button" class="btn btn-primary">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          </svg>
+          <span id="toggle-save-label">Save Tabs</span>
+        </button>
+      </header>
+
+      <section id="save-panel" class="save-panel" hidden aria-label="Save loaded tabs to a group">
+        <form id="save-form" novalidate>
+          <div class="save-form-header">
+            <label for="group-name-input" class="field-label">Group name</label>
+            <button id="close-save-panel-btn" type="button" class="icon-btn" title="Close" aria-label="Close save panel">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" />
+              </svg>
+            </button>
+          </div>
+
+          <input
+            id="group-name-input"
+            type="text"
+            class="text-input"
+            placeholder="e.g. Work Research, Trip Planning..."
+            maxlength="120"
+            autocomplete="off"
+          />
+          <p id="save-error" class="form-error" role="alert" hidden></p>
+
+          <div class="tab-picker-header">
+            <span id="selected-tabs-count" class="tab-picker-count">0 of 0 tabs selected</span>
+            <button id="toggle-select-all-btn" type="button" class="link-btn">Deselect all</button>
+          </div>
+
+          <ul id="current-tabs-list" class="tab-picker-list" aria-label="Open tabs in current window"></ul>
+
+          <div class="save-form-footer">
+            <label class="checkbox-label">
+              <input id="close-after-save-checkbox" type="checkbox" />
+              <span>Close saved tabs</span>
+            </label>
+            <div class="save-form-actions">
+              <button id="cancel-save-btn" type="button" class="btn btn-ghost">Cancel</button>
+              <button id="confirm-save-btn" type="submit" class="btn btn-primary">Save Group</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="toolbar" aria-label="Search and sort saved groups">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5" fill="none" />
+            <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" />
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            class="search-input"
+            placeholder="Search groups or tabs..."
+            aria-label="Search saved groups and tabs"
+            autocomplete="off"
+          />
+          <button id="clear-search-btn" type="button" class="search-clear-btn" title="Clear search" aria-label="Clear search" hidden>
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" />
+            </svg>
+          </button>
+        </div>
+
+        <select id="sort-select" class="sort-select" aria-label="Sort saved groups">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="name-asc">Name (A → Z)</option>
+          <option value="name-desc">Name (Z → A)</option>
+          <option value="tabs-desc">Most tabs</option>
+          <option value="tabs-asc">Fewest tabs</option>
+        </select>
+      </section>
+
+      <main class="groups-container">
+        <ul id="groups-list" class="groups-list" aria-label="Saved tab groups"></ul>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28">
+              <rect x="3" y="5" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.6" fill="none" />
+              <path d="M7 19h12a2 2 0 0 0 2-2V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" />
+            </svg>
+          </div>
+          <p id="empty-title" class="empty-title">No saved tab groups yet</p>
+          <p id="empty-subtitle" class="empty-subtitle">
+            Click <strong>Save Tabs</strong> above to name and save tabs from this window.
+          </p>
+          <button id="empty-action-btn" type="button" class="btn btn-secondary" hidden>Clear search</button>
+        </div>
+      </main>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+        <span id="toast-message" class="toast-message"></span>
+        <button id="toast-action-btn" type="button" class="toast-action" hidden>Undo</button>
+      </div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
